@@ -98,7 +98,7 @@ class Product
         return $this;
     }
 
-    public function getcountry(): string
+    public function getCountry(): string
     {
         return $this->country;
     }
