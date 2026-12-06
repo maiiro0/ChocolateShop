@@ -41,6 +41,7 @@
         "symfony/validator": "8.1.*",
         "symfony/web-link": "8.1.*",
         "symfony/yaml": "8.1.*",
+        "symfonycasts/tailwind-bundle": "^1.0",
         "twig/extra-bundle": "^2.12|^3.0",
         "twig/twig": "^2.12|^3.0"
     },
@@ -85,6 +86,12 @@
         "symfony/polyfill-php84": "*"
     },
     "scripts": {
+        "tailwind:build": "@php bin/console tailwind:build",
+        "tailwind:refresh": [
+            "@php bin/console tailwind:build",
+            "@php bin/console asset-map:compile"
+        ],
+        "tailwind:watch": "@php bin/console tailwind:build --watch",
         "auto-scripts": {
             "cache:clear": "symfony-cmd",
             "assets:install %PUBLIC_DIR%": "symfony-cmd",

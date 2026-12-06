@@ -3,7 +3,6 @@
 namespace App\Tests\Entity;
 
 use App\Entity\Product;
-use App\Entity\Slider;
 use App\Enum\ChocolateEnum;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
@@ -22,58 +21,39 @@ final class ProductTest extends WebTestCase
         self::assertNull($product->getId());
     }
 
-    public function testHomePageDisplaysTheInMemorySlider(): void
+    public function testHomePageDisplaysTheProductCarouselAndTestimonials(): void
     {
-        $slider = (new Slider())
-            ->setMessage('À découvrir')
-            ->setTitle('Nouveautés chocolatées')
-            ->setContent('Une sélection de chocolats à savourer et à partager.')
-            ->setButtonLink('/product')
-            ->setButtonText('Découvrir la collection');
-
-        self::assertSame('Nouveautés chocolatées', $slider->getTitle());
-
         $client = static::createClient();
         $client->request('GET', '/');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains(
-            'section[aria-label="À la une"]',
-            'Nouveautés chocolatées',
-        );
+        self::assertSelectorExists('[data-product-carousel]');
         self::assertSelectorTextContains(
             'section[aria-labelledby="best-sellers-title"]',
             'Tablette Noir Intense',
         );
+        self::assertCount(
+            12,
+            $client->getCrawler()->filter('[data-product-carousel] [data-carousel-slide]'),
+        );
         self::assertSelectorTextContains(
-            'section[aria-labelledby="best-sellers-title"]',
-            'Pralinés de Montagne',
+            '[data-product-carousel] [data-carousel-slide]:last-child',
+            'Assortiment de fête',
+        );
+        self::assertCount(
+            3,
+            $client->getCrawler()->filter('[aria-labelledby="testimonials-title"] figure'),
         );
     }
 
-    public function testProductPageDisplaysTheFilterForm(): void
+    public function testProductPageDisplaysTheFullCatalogue(): void
     {
         $client = static::createClient();
         $client->request('GET', '/product');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorExists('form[method="get"]');
-        self::assertSelectorExists('select[name="brand"]');
-        self::assertSelectorExists('select[name="brand"] option[value="Maison Cacao"]');
-        self::assertSelectorExists('select[name="category"]');
-        self::assertSelectorExists('select[name="category"] option[value="Tablettes"]');
-        self::assertSelectorExists('input[name="price"]');
-        self::assertSelectorTextContains('section[aria-label="Produits"]', 'Tablette Noir Intense');
-    }
-
-    public function testProductPageFiltersByBrandCategoryAndMaximumPrice(): void
-    {
-        $client = static::createClient();
-        $client->request('GET', '/product?brand=Maison%20Cacao&category=Tablettes&price=5');
-
-        self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('section[aria-label="Produits"]', 'Tablette au Lait');
-        self::assertSelectorTextNotContains('section[aria-label="Produits"]', 'Tablette Noir Intense');
-        self::assertSelectorTextNotContains('section[aria-label="Produits"]', 'Pralinés de Montagne');
+        self::assertSelectorCount(6, 'section[aria-label="Produits"] article');
+        self::assertSelectorTextContains('section[aria-label="Produits"] article:first-child', 'Tablette Noir Intense');
+        self::assertSelectorTextContains('section[aria-label="Produits"] article:last-child', 'Coffret des Alpes');
     }
 }
