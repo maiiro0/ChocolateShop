@@ -59,4 +59,10 @@ php bin/console doctrine:migrations:migrate
 php bin/console doctrine:migrations:status
 ```
 
-La migration initiale crée des tables vides. Les produits de démonstration du catalogue sont définis dans `src/Service/ProductCatalog.php`. Après avoir récupéré une nouvelle migration sur `main`, relancer `doctrine:migrations:migrate`.
+Le catalogue et l’accueil lisent les produits en base. Après les migrations, charger les 12 produits de `src/DataFixtures/AppFixtures.php` sur une base de développement dédiée aux données de démonstration. La commande efface les données déjà présentes dans cette base.
+
+```sh
+php bin/console doctrine:fixtures:load
+```
+
+Les tests du catalogue utilisent SQLite en mémoire via l’extension PHP `pdo_sqlite`.

@@ -2,32 +2,39 @@
 
 namespace App\Controller;
 
-use Symfony\Component\HttpFoundation\Request;
-use App\Service\ProductCatalog;
+use App\Repository\ProductRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class ProductController extends AbstractController
 {
-#[Route('/product', name: 'app_products')]
-public function index(Request $request, ProductCatalog $productCatalog): Response
-{
-    $prixMax = $request->query->getString('price');
-    $categorie = $request->query->getString('category');
-    $marque = $request->query->getString('brand');
+    #[Route('/product', name: 'app_products')]
+    public function index(Request $request, ProductRepository $productRepository): Response
+    {
+        $prixMax = $request->query->getString('price');
+        $categorie = $request->query->getString('category');
+        $marque = $request->query->getString('brand');
 
-    $tousLesProduits = $productCatalog->getProducts();
+        // La liste complète fournit les options des menus, même quand un filtre est actif.
+        $tousLesProduits = $productRepository->findForCatalog();
 
-    return $this->render('product/index.html.twig', [
-        'products' => $productCatalog->getFilteredProducts($prixMax, $categorie, $marque),
-        //array_column category récupère toutes les categories, et array_unique enlève les doublons
-        'categories' => array_unique(array_column($tousLesProduits, 'category')), 
-        'brands' => array_unique(array_column($tousLesProduits, 'brand')),
-        //les 3 derniers paramètres permettent a Twig de garder les filtres actifs même après le rechargement de la page
-        'prixMax' => $prixMax,
-        'categorie' => $categorie,
-        'marque' => $marque,
-    ]);
-}
+        // Un champ vide devient null pour que le repository ignore ce filtre.
+        $produitsFiltres = $productRepository->findForCatalog(
+            maxPrice: $prixMax === '' ? null : (float) $prixMax,
+            category: $categorie === '' ? null : $categorie,
+            brand: $marque === '' ? null : $marque,
+        );
+
+        return $this->render('product/index.html.twig', [
+            'products' => $produitsFiltres,
+            'categories' => array_unique(array_column($tousLesProduits, 'category')),
+            'brands' => array_unique(array_column($tousLesProduits, 'brand')),
+            // Twig utilise ces valeurs pour garder les filtres sélectionnés après le rechargement.
+            'prixMax' => $prixMax,
+            'categorie' => $categorie,
+            'marque' => $marque,
+        ]);
+    }
 }
