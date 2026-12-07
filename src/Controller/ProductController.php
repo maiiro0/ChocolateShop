@@ -37,4 +37,14 @@ final class ProductController extends AbstractController
             'marque' => $marque,
         ]);
     }
+
+    #[Route('/product/{slug}', name: 'app_product')]
+    public function show(Request $request, ProductRepository $productRepository): Response
+    {
+        $slug = $request->attributes->getString('slug');
+        $product = $productRepository->findOneBy(['slug' => $slug]);
+        return $this->render('product/show.html.twig', [
+            'product' => $product,
+        ]);
+    }
 }
