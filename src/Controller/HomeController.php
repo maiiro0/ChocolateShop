@@ -3,7 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Slider;
-use App\Service\ProductCatalog;
+use App\Repository\ProductRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -11,7 +11,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class HomeController extends AbstractController
 {
     #[Route('/', name: 'app_home')]
-    public function index(ProductCatalog $productCatalog): Response
+    public function index(ProductRepository $productRepository): Response
     {
         $sliderOne = (new Slider())
             ->setMessage('À découvrir')
@@ -35,7 +35,8 @@ final class HomeController extends AbstractController
             ->setButtonText('Voir le catalogue');
 
         return $this->render('home/index.html.twig', [
-            'bestSellers' => $productCatalog->getBestSellers(),
+            // Le repository sélectionne en base les produits marqués pour le carrousel.
+            'bestSellers' => $productRepository->findForCatalog(bestSellersOnly: true),
         ]);
     }
 }
