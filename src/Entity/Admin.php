@@ -79,8 +79,12 @@ class Admin implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
+
+    // getUserIdentifier fait ici la même chose que getEmail, c'est une méthode qui est imposée avec SymfonySecurity 
+    // pour l'utilisation de UserInterface, c'est la valeur qui permet de reconnaitre un compte
     public function getUserIdentifier(): string
     {
+        // (string) convertit la valeur null, valeur par défaut lors de la création du compte, en chaine de caractères. 
         return (string) $this->email;
     }
 
