@@ -2,12 +2,10 @@
 
 {% block body %}
     <h1>Catégories</h1>
-    <ul>
-        {% for categorie in categories %}
-            <li>{{ categorie.name }} — {{ categorie.products|length }} produit(s)</li>
-        {% else %}
-            <li>Aucune catégorie enregistrée.</li>
-        {% endfor %}
-    </ul>
+    {% for categorie in categories %}
+        <li>{{ categorie.name }} — {{ categorie.products|length }} produit(s)</li>
+    {% else %}
+        <li>Aucune catégorie enregistrée.</li>
+    {% endfor %}
     <a href="{{ path('admin_home') }}">Retour à l’administration</a>
 {% endblock %}

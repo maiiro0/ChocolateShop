@@ -4,6 +4,8 @@
     <h1>Administration</h1>
     <ul>
         <li><a href="{{ path('admin_categories') }}">Catégories</a></li>
+        <li><a href="{{ path('admin_brands') }}">Marques</a></li>
+        <li><a href="{{ path('admin_products') }}">Produits</a></li>
     </ul>
-    <a href="{{ logout_path() }}">Se déconnecter</a>
+    <a href="{{ logout_path() }}" data-turbo-prefetch="false">Se déconnecter</a>
 {% endblock %}
