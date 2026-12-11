@@ -2,11 +2,13 @@
 
 namespace App\Entity;
 
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
 use App\Repository\AdminRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: AdminRepository::class)]
-class Admin
+class Admin implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -19,7 +21,7 @@ class Admin
     #[ORM\Column(length: 255)]
     private ?string $firstName = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, unique: true)]
     private ?string $email = null;
 
     #[ORM\Column(length: 255)]
@@ -76,5 +78,18 @@ class Admin
         $this->password = $password;
 
         return $this;
+    }
+
+    // getUserIdentifier fait ici la même chose que getEmail, c'est une méthode qui est imposée avec SymfonySecurity 
+    // pour l'utilisation de UserInterface, c'est la valeur qui permet de reconnaitre un compte
+    public function getUserIdentifier(): string
+    {
+        // (string) convertit la valeur null, valeur par défaut lors de la création du compte, en chaine de caractères. 
+        return (string) $this->email;
+    }
+
+    public function getRoles(): array
+    {
+        return ['ROLE_ADMIN'];
     }
 }
