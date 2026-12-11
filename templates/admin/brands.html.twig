@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Marques</h1>
+    {% for brand in brands %}
+        <li>{{ brand.name }} — {{ brand.products|length }} produit(s)</li>
+    {% else %}
+        <li>Aucune marque enregistrée.</li>
+    {% endfor %}
+    <a href="{{ path('admin_home') }}">Retour à l’administration</a>
+{% endblock %}
