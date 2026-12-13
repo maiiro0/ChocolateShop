@@ -16,6 +16,17 @@ class BrandRepository extends ServiceEntityRepository
         parent::__construct($registry, Brand::class);
     }
 
+    public function hasProducts(Brand $brand): bool
+    {
+        return (int) $this->createQueryBuilder('b')
+            ->select('COUNT(p.id)')
+            ->leftJoin('b.products', 'p')
+            ->andWhere('b = :brand')
+            ->setParameter('brand', $brand)
+            ->getQuery()
+            ->getSingleScalarResult() > 0;
+    }
+
 //    /**
 //     * @return Brand[] Returns an array of Brand objects
 //     */

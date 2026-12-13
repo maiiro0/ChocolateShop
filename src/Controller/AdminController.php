@@ -2,8 +2,10 @@
 
 namespace App\Controller;
 
+use App\Entity\Brand;
 use App\Entity\Product;
 use App\Entity\Slider;
+use App\Form\BrandType;
 use App\Form\ProductType;
 use App\Form\SliderType;
 use App\Repository\BrandRepository;
@@ -40,6 +42,72 @@ final class AdminController extends AbstractController
         return $this->render('admin/brands.html.twig', [
             'brands' => $repository->findAll(),
         ]);
+    }
+
+    #[Route('/brands/add', name: 'brand_add', methods: ['GET', 'POST'])]
+    public function addBrand(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        return $this->brandForm($request, (new Brand())->setName(''), $entityManager);
+    }
+
+    #[Route('/brands/{id}/edit', name: 'brand_edit', methods: ['GET', 'POST'])]
+    public function editBrand(
+        Request $request,
+        Brand $brand,
+        EntityManagerInterface $entityManager
+    ): Response {
+        return $this->brandForm($request, $brand, $entityManager);
+    }
+
+    private function brandForm(
+        Request $request,
+        Brand $brand,
+        EntityManagerInterface $entityManager
+    ): Response {
+        $isNew = null === $brand->getId();
+        $form = $this->createForm(BrandType::class, $brand);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            if ($isNew) {
+                $entityManager->persist($brand);
+            }
+            $entityManager->flush();
+
+            return $this->redirectToRoute('admin_brands');
+        }
+
+        return $this->render('admin/brand_form.html.twig', [
+            'form' => $form,
+            'title' => $isNew ? 'Ajouter une marque' : 'Modifier une marque',
+        ]);
+    }
+
+    #[Route('/brands/{id}/delete', name: 'brand_delete', methods: ['POST'])]
+    public function deleteBrand(
+        Request $request,
+        Brand $brand,
+        BrandRepository $brandRepository,
+        EntityManagerInterface $entityManager
+    ): Response {
+        if (!$this->isCsrfTokenValid(
+            'delete_brand_'.$brand->getId(),
+            $request->getPayload()->getString('_token')
+        )) {
+            throw $this->createAccessDeniedException('Jeton de suppression invalide.');
+        }
+
+        if ($brandRepository->hasProducts($brand)) {
+            $this->addFlash('error', 'Cette marque ne peut pas être supprimée car elle contient des produits.');
+
+            return $this->redirectToRoute('admin_brands');
+        }
+
+        $entityManager->remove($brand);
+        $entityManager->flush();
+        $this->addFlash('success', 'La marque a été supprimée.');
+
+        return $this->redirectToRoute('admin_brands');
     }
 
     #[Route('/products', name: 'products', methods: ['GET'])]
