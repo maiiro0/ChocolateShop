@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Repository\CategoryRepository;
 use App\Repository\BrandRepository;
+use App\Repository\ContactRepository;
 use App\Repository\ProductRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -33,11 +34,22 @@ final class AdminController extends AbstractController
             'brands' => $repository->findAll(),
         ]);
     }
-        #[Route('/products', name: 'products', methods: ['GET'])]
+
+    #[Route('/products', name: 'products', methods: ['GET'])]
     public function products(ProductRepository $repository): Response
     {
         return $this->render('admin/products.html.twig', [
             'products' => $repository->findAll(),
         ]);
     }
+
+    #[Route('/contacts', name: 'contacts', methods: ['GET'])]
+    public function contacts(ContactRepository $repository): Response
+    {
+        return $this->render('admin/contacts.html.twig', [
+            'contacts' => $repository->findAll(),
+        ]);
+    }
+
+
 }
