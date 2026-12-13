@@ -4,6 +4,8 @@ namespace App\Controller;
 
 use App\Entity\Product;
 use App\Entity\Slider;
+use App\Entity\Category;
+use App\Form\CategoryType;
 use App\Form\ProductType;
 use App\Form\SliderType;
 use App\Repository\BrandRepository;
@@ -32,6 +34,72 @@ final class AdminController extends AbstractController
         return $this->render('admin/categories.html.twig', [
             'categories' => $repository->findAll(),
         ]);
+    }
+
+    #[Route('/categories/add', name: 'category_add', methods: ['GET', 'POST'])]
+    public function addCategory(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        return $this->categoryForm($request, new Category(), $entityManager);
+    }
+
+    #[Route('/categories/{id}/edit', name: 'category_edit', methods: ['GET', 'POST'])]
+    public function editCategory(
+        Request $request,
+        Category $category,
+        EntityManagerInterface $entityManager
+    ): Response {
+        return $this->categoryForm($request, $category, $entityManager);
+    }
+
+    private function categoryForm(
+        Request $request,
+        Category $category,
+        EntityManagerInterface $entityManager
+    ): Response {
+        $isNew = null === $category->getId();
+        $form = $this->createForm(CategoryType::class, $category);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            if ($isNew) {
+                $entityManager->persist($category);
+            }
+            $entityManager->flush();
+
+            return $this->redirectToRoute('admin_categories');
+        }
+
+        return $this->render('admin/category_form.html.twig', [
+            'form' => $form,
+            'title' => $isNew ? 'Ajouter une catégorie' : 'Modifier une catégorie',
+        ]);
+    }
+
+    #[Route('/categories/{id}/delete', name: 'category_delete', methods: ['POST'])]
+    public function deleteCategory(
+        Request $request,
+        Category $category,
+        CategoryRepository $categoryRepository,
+        EntityManagerInterface $entityManager
+    ): Response {
+        if (!$this->isCsrfTokenValid(
+            'delete_category_'.$category->getId(),
+            $request->getPayload()->getString('_token')
+        )) {
+            throw $this->createAccessDeniedException('Jeton de suppression invalide.');
+        }
+
+        if ($categoryRepository->hasProducts($category)) {
+            $this->addFlash('error', 'Cette catégorie ne peut pas être supprimée car elle contient des produits.');
+
+            return $this->redirectToRoute('admin_categories');
+        }
+
+        $entityManager->remove($category);
+        $entityManager->flush();
+        $this->addFlash('success', 'La catégorie a été supprimée.');
+
+        return $this->redirectToRoute('admin_categories');
     }
 
     #[Route('/brands', name: 'brands', methods: ['GET'])]
