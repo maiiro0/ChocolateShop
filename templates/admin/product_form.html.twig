@@ -1,0 +1,32 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block admin_width %}max-w-3xl{% endblock %}
+
+{% block admin_action %}
+    <a class="admin-action" href="{{ path('admin_products') }}">Retour aux produits</a>
+{% endblock %}
+
+{% block admin_content %}
+    {{ form_start(form, {attr: {class: 'rounded-xl border border-secondary bg-[#FFFCF7] p-6'}}) }}
+        {{ form_errors(form) }}
+        <div class="grid gap-5 sm:grid-cols-2">
+            {% for field in [form.name, form.content, form.price, form.rating, form.family, form.country, form.brand, form.category] %}
+                <div class="grid gap-1 {{ loop.index <= 2 ? 'sm:col-span-2' : '' }}">
+                    {{ form_label(field, null, {label_attr: {class: 'form-label'}}) }}
+                    {{ form_widget(field, {attr: {class: 'form-field w-full min-w-0'}}) }}
+                    <div class="text-sm text-red-700">{{ form_errors(field) }}</div>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="mt-5 flex items-center gap-2">
+            {{ form_widget(form.bestSeller) }}
+            {{ form_label(form.bestSeller) }}
+            {{ form_errors(form.bestSeller) }}
+        </div>
+        <div class="mt-6 flex items-center gap-4">
+            <button type="submit" class="pill cursor-pointer">Enregistrer</button>
+            <a href="{{ path('admin_products') }}" class="underline">Annuler</a>
+        </div>
+    {{ form_end(form) }}
+{% endblock %}

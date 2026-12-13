@@ -1,21 +1,50 @@
 {% extends 'admin/_layout.html.twig' %}
 
 {% block title %}Produits{% endblock %}
+{% block admin_width %}max-w-7xl{% endblock %}
+
+{% block admin_action %}
+    <div class="flex flex-wrap gap-2">
+        <a class="admin-action" href="{{ path('admin_product_add') }}">Ajouter un produit</a>
+        {{ parent() }}
+    </div>
+{% endblock %}
 
 {% block admin_columns %}
     <th scope="col">Produit</th>
+    <th scope="col">Prix</th>
+    <th scope="col">Note</th>
+    <th scope="col">Famille</th>
     <th scope="col">Marque</th>
     <th scope="col">Catégorie</th>
+    <th scope="col">Pays</th>
+    <th scope="col">Best Seller</th>
+    <th scope="col">Actions</th>
 {% endblock %}
 
 {% block admin_rows %}
     {% for product in products %}
         <tr>
-            <td>{{ product.name }}</td>
+            <td class="font-semibold">{{ product.name }}</td>
+            <td class="whitespace-nowrap">{{ product.price|number_format(2, ',', ' ') }} €</td>
+            <td>{{ product.rating ?? '—' }}</td>
+            <td>{{ product.family.value|capitalize }}</td>
             <td>{{ product.brand.name }}</td>
             <td>{{ product.category.name }}</td>
+            <td>{{ product.country }}</td>
+            <td>{{ product.bestSeller ? 'Oui' : 'Non' }}</td>
+            <td>
+                <div class="flex items-center gap-2">
+                    <a class="admin-action" href="{{ path('admin_product_edit', {id: product.id}) }}">Modifier</a>
+                    <form method="post" action="{{ path('admin_product_delete', {id: product.id}) }}"
+                          data-turbo-confirm="Supprimer le produit « {{ product.name }} » ?">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete_product_' ~ product.id) }}">
+                        <button type="submit" class="admin-action cursor-pointer text-red-700">Supprimer</button>
+                    </form>
+                </div>
+            </td>
         </tr>
     {% else %}
-        <tr><td colspan="3">Aucun produit enregistré.</td></tr>
+        <tr><td colspan="9">Aucun produit enregistré.</td></tr>
     {% endfor %}
 {% endblock %}
