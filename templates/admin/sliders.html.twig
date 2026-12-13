@@ -2,6 +2,14 @@
 
 {% block title %}Sliders{% endblock %}
 
+{% block admin_action %}
+    <a class="admin-action" href="{{ path('admin_slider_add') }}">
+        Ajouter un slide
+    </a>
+
+    {{ parent() }}
+{% endblock %}
+
 {% block admin_columns %}
     <th scope="col">ID</th>
     <th scope="col">Titre</th>
@@ -9,6 +17,7 @@
     <th scope="col">Contenu</th>
     <th scope="col">Texte du bouton</th>
     <th scope="col">Lien du bouton</th>
+    <th scope="col">Actions</th>
 {% endblock %}
 
 {% block admin_rows %}
@@ -20,8 +29,34 @@
             <td>{{ slider.content }}</td>
             <td>{{ slider.buttonText|default('—') }}</td>
             <td>{{ slider.buttonLink|default('—') }}</td>
+
+            <td>
+                <div class="flex gap-2">
+                    <a class="admin-action"
+                       href="{{ path('admin_slider_edit', {id: slider.id}) }}">
+                        Modifier
+                    </a>
+
+                    <form method="post"
+                          action="{{ path('admin_slider_delete', {id: slider.id}) }}"
+                          data-turbo-confirm="Voulez-vous vraiment supprimer ce slide ?">
+
+                        <input type="hidden"
+                               name="_token"
+                               value="{{ csrf_token('delete' ~ slider.id) }}">
+
+                        <button type="submit"
+                                class="admin-action text-red-600">
+                            Supprimer
+                        </button>
+
+                    </form>
+                </div>
+            </td>
         </tr>
     {% else %}
-        <tr><td colspan="6">Aucun slider enregistré.</td></tr>
+        <tr>
+            <td colspan="7">Aucun slider enregistré.</td>
+        </tr>
     {% endfor %}
 {% endblock %}
