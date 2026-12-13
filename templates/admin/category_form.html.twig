@@ -1,0 +1,22 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block admin_action %}
+    <a class="admin-action" href="{{ path('admin_categories') }}">Retour aux catégories</a>
+{% endblock %}
+
+{% block admin_content %}
+    {{ form_start(form, {attr: {class: 'rounded-xl border border-secondary bg-[#FFFCF7] p-6'}}) }}
+        {{ form_errors(form) }}
+        <div class="grid gap-1">
+            {{ form_label(form.name, null, {label_attr: {class: 'form-label'}}) }}
+            {{ form_widget(form.name, {attr: {class: 'form-field w-full min-w-0'}}) }}
+            <div class="text-sm text-red-700">{{ form_errors(form.name) }}</div>
+        </div>
+        <div class="mt-6 flex items-center gap-4">
+            <button type="submit" class="pill cursor-pointer">Enregistrer</button>
+            <a href="{{ path('admin_categories') }}" class="underline">Annuler</a>
+        </div>
+    {{ form_end(form) }}
+{% endblock %}
