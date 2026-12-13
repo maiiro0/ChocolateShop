@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Sliders</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Titre</th>
+                <th>Message</th>
+                <th>Contenu</th>
+                <th>Texte du bouton</th>
+                <th>Lien du bouton</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for slider in sliders %}
+                <tr>
+                    <td>{{ slider.id }}</td>
+                    <td>{{ slider.title }}</td>
+                    <td>{{ slider.message }}</td>
+                    <td>{{ slider.content }}</td>
+                    <td>{{ slider.buttonText|default('—') }}</td>
+                    <td>{{ slider.buttonLink|default('—') }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6">Aucun slider enregistré.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{{ path('admin_home') }}">Retour à l’administration</a>
+{% endblock %}

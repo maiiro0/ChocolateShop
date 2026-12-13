@@ -6,6 +6,7 @@ use App\Repository\CategoryRepository;
 use App\Repository\BrandRepository;
 use App\Repository\ContactRepository;
 use App\Repository\ProductRepository;
+use App\Repository\SliderRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -50,6 +51,15 @@ final class AdminController extends AbstractController
             'contacts' => $repository->findAll(),
         ]);
     }
+
+    #[Route('/sliders', name: 'sliders', methods: ['GET'])]
+    public function sliders(SliderRepository $repository): Response
+    {
+        return $this->render('admin/sliders.html.twig', [
+            'sliders' => $repository->findAll(),
+        ]);
+    }
+
 
 
 }
