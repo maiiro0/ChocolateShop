@@ -1,0 +1,21 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block title %}Produits{% endblock %}
+
+{% block admin_columns %}
+    <th scope="col">Produit</th>
+    <th scope="col">Marque</th>
+    <th scope="col">Catégorie</th>
+{% endblock %}
+
+{% block admin_rows %}
+    {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.brand.name }}</td>
+            <td>{{ product.category.name }}</td>
+        </tr>
+    {% else %}
+        <tr><td colspan="3">Aucun produit enregistré.</td></tr>
+    {% endfor %}
+{% endblock %}

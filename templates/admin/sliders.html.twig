@@ -1,0 +1,27 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block title %}Sliders{% endblock %}
+
+{% block admin_columns %}
+    <th scope="col">ID</th>
+    <th scope="col">Titre</th>
+    <th scope="col">Message</th>
+    <th scope="col">Contenu</th>
+    <th scope="col">Texte du bouton</th>
+    <th scope="col">Lien du bouton</th>
+{% endblock %}
+
+{% block admin_rows %}
+    {% for slider in sliders %}
+        <tr>
+            <td>{{ slider.id }}</td>
+            <td>{{ slider.title }}</td>
+            <td>{{ slider.message }}</td>
+            <td>{{ slider.content }}</td>
+            <td>{{ slider.buttonText|default('—') }}</td>
+            <td>{{ slider.buttonLink|default('—') }}</td>
+        </tr>
+    {% else %}
+        <tr><td colspan="6">Aucun slider enregistré.</td></tr>
+    {% endfor %}
+{% endblock %}
