@@ -60,7 +60,7 @@
         </form>
         <section id="product-list" aria-label="Produits" class="py-12">
             {% if products %}
-                {% include 'product/_carousel.html.twig' with {products: products, label: 'Produits du catalogue'} only %}
+                {% include 'product/_all_product.html.twig' with {products: products, label: 'Produits du catalogue'} only %}
             {% else %}
                 <p>Aucun produit ne correspond à ta recherche.</p>
             {% endif %}
