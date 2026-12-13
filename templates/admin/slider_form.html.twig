@@ -1,0 +1,21 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block title %}Gestion d'un slide{% endblock %}
+
+{% block admin_action %}
+    <a class="admin-action" href="{{ path('admin_sliders') }}">
+        Retour aux slides
+    </a>
+{% endblock %}
+
+{% block admin_content %}
+    {{ form_start(form) }}
+
+        {{ form_widget(form) }}
+
+        <button type="submit" class="admin-action">
+            Enregistrer
+        </button>
+
+    {{ form_end(form) }}
+{% endblock %}
