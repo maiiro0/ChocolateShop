@@ -16,26 +16,38 @@ class Contact
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Le nom est requis.')]
+    #[Assert\Length(max: 255, maxMessage: 'Maximum 255 caractères.')]
+    #[Assert\Regex('/^\p{L}+$/uD', message: 'Lettres uniquement.')]
     private ?string $lastName = null;
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Le prenom est requis.')]
+    #[Assert\Length(max: 255, maxMessage: 'Maximum 255 caractères.')]
+    #[Assert\Regex('/^\p{L}+$/uD', message: 'Lettres uniquement.')]
     private ?string $firstName = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Email(message: 'Adresse e-mail invalide.')]
+    #[Assert\Length(max: 255, maxMessage: 'Maximum 255 caractères.')]
     #[Assert\AtLeastOneOf(
-        [
+        constraints: [
             new Assert\NotBlank(),
-            new Assert\Expression('this.getPhone() !== null and this.getPhone() !== ""'),
+            new Assert\Expression(
+                'this.getPhone() !== null and this.getPhone() !== ""'
+            ),
         ],
+        message: 'Indiquez votre e-mail ou votre téléphone.',
+        includeInternalMessages: false
     )]
     private ?string $email = null;
 
     #[ORM\Column(length: 10, nullable: true)]
+    #[Assert\Regex('/^[0-9]{1,10}$/D', message: '1 à 10 chiffres attendus.')]
     private ?string $phone = null;
 
     #[ORM\Column(length: 2000)]
     #[Assert\NotBlank(message: 'Le message est requis.')]
+    #[Assert\Length(max: 1000, maxMessage: 'Maximum 1 000 caractères.')]
     private ?string $message = null;
 
     public function getId(): ?int
