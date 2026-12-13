@@ -1,13 +1,28 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/_layout.html.twig' %}
 
-{% block body %}
-    <h1>Administration</h1>
-    <ul>
-        <li><a href="{{ path('admin_categories') }}">Catégories</a></li>
-        <li><a href="{{ path('admin_brands') }}">Marques</a></li>
-        <li><a href="{{ path('admin_products') }}">Produits</a></li>
-        <li><a href="{{ path('admin_contacts') }}">Contacts</a></li>
-        <li><a href="{{ path('admin_sliders') }}">Sliders</a></li>
-    </ul>
-    <a href="{{ logout_path() }}" data-turbo-prefetch="false">Se déconnecter</a>
+{% block title %}Administration{% endblock %}
+
+{% block admin_action %}
+    <a class="admin-action" href="{{ logout_path() }}" data-turbo-prefetch="false">Se déconnecter</a>
+{% endblock %}
+
+{% block admin_content %}
+    <nav aria-label="Rubriques de l’administration">
+        <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {% for route, label in {
+                admin_categories: 'Catégories',
+                admin_brands: 'Marques',
+                admin_products: 'Produits',
+                admin_contacts: 'Contacts',
+                admin_sliders: 'Sliders'
+            } %}
+                <li>
+                    <a href="{{ path(route) }}" class="flex items-center justify-between gap-3 rounded-xl border border-secondary bg-[#FFFCF7] px-5 py-5 font-semibold hover:border-[#B57842] hover:bg-secondary focus-visible:outline-2">
+                        {{ label }}
+                        <span aria-hidden="true" class="text-[#71584C]">→</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </nav>
 {% endblock %}

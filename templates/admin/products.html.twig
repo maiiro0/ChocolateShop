@@ -1,11 +1,21 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/_layout.html.twig' %}
 
-{% block body %}
-    <h1>Produits</h1>
+{% block title %}Produits{% endblock %}
+
+{% block admin_columns %}
+    <th scope="col">Produit</th>
+    <th scope="col">Marque</th>
+    <th scope="col">Catégorie</th>
+{% endblock %}
+
+{% block admin_rows %}
     {% for product in products %}
-        <li>{{ product.name }} - {{ product.brand.name }} - {{ product.category.name }}</li>
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.brand.name }}</td>
+            <td>{{ product.category.name }}</td>
+        </tr>
     {% else %}
-        <li>Aucun produit enregistré.</li>
+        <tr><td colspan="3">Aucun produit enregistré.</td></tr>
     {% endfor %}
-    <a href="{{ path('admin_home') }}">Retour à l’administration</a>
 {% endblock %}

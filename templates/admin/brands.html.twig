@@ -1,11 +1,19 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/_layout.html.twig' %}
 
-{% block body %}
-    <h1>Marques</h1>
+{% block title %}Marques{% endblock %}
+
+{% block admin_columns %}
+    <th scope="col">Marque</th>
+    <th scope="col">Nombre de produits</th>
+{% endblock %}
+
+{% block admin_rows %}
     {% for brand in brands %}
-        <li>{{ brand.name }} — {{ brand.products|length }} produit(s)</li>
+        <tr>
+            <td>{{ brand.name }}</td>
+            <td>{{ brand.products|length }}</td>
+        </tr>
     {% else %}
-        <li>Aucune marque enregistrée.</li>
+        <tr><td colspan="2">Aucune marque enregistrée.</td></tr>
     {% endfor %}
-    <a href="{{ path('admin_home') }}">Retour à l’administration</a>
 {% endblock %}

@@ -53,3 +53,32 @@ h1 {
     font-weight: 600;
     font-size: 1.5rem;
 }
+
+.admin-action {
+    @apply rounded-full border border-secondary/60 px-4 py-2 text-sm font-semibold hover:bg-secondary hover:text-primary;
+}
+
+.admin-table {
+    @apply w-full text-left text-sm;
+}
+
+.admin-table:has(th:nth-child(6)) {
+    min-width: 46rem;
+}
+
+.admin-table th {
+    @apply bg-secondary px-4 py-3 font-semibold;
+}
+
+.admin-table td {
+    @apply px-4 py-3 align-top;
+    overflow-wrap: anywhere;
+}
+
+.admin-table tbody tr + tr {
+    @apply border-t border-secondary;
+}
+
+.admin-table td[colspan] {
+    @apply py-8 text-center text-[#71584C];
+}

@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+{% endblock %}
+
+{% block body %}
+    <main class="mx-auto {% block admin_width %}max-w-6xl{% endblock %} py-4 pb-12 text-primary">
+        <header class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-primary px-5 py-5 text-white sm:px-8">
+            <div class="flex items-center gap-3">
+                <img src="{{ asset('images/Cabosse.svg') }}" alt="" class="h-14 w-12 object-contain">
+                <h1 class="text-2xl font-bold sm:text-3xl">{{ block('title') }}</h1>
+            </div>
+            {% block admin_action %}
+                <a class="admin-action" href="{{ path('admin_home') }}">Retour à l’administration</a>
+            {% endblock %}
+        </header>
+        {% block admin_content %}
+            <div class="overflow-x-auto rounded-xl border border-secondary bg-[#FFFCF7]">
+                <table class="admin-table" aria-label="{{ block('title') }}">
+                    <thead>
+                        <tr>{% block admin_columns %}{% endblock %}</tr>
+                    </thead>
+                    <tbody>{% block admin_rows %}{% endblock %}</tbody>
+                </table>
+            </div>
+        {% endblock %}
+    </main>
+{% endblock %}

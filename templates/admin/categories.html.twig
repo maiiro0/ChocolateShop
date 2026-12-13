@@ -1,11 +1,19 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/_layout.html.twig' %}
 
-{% block body %}
-    <h1>Catégories</h1>
+{% block title %}Catégories{% endblock %}
+
+{% block admin_columns %}
+    <th scope="col">Catégorie</th>
+    <th scope="col">Nombre de produits</th>
+{% endblock %}
+
+{% block admin_rows %}
     {% for categorie in categories %}
-        <li>{{ categorie.name }} — {{ categorie.products|length }} produit(s)</li>
+        <tr>
+            <td>{{ categorie.name }}</td>
+            <td>{{ categorie.products|length }}</td>
+        </tr>
     {% else %}
-        <li>Aucune catégorie enregistrée.</li>
+        <tr><td colspan="2">Aucune catégorie enregistrée.</td></tr>
     {% endfor %}
-    <a href="{{ path('admin_home') }}">Retour à l’administration</a>
 {% endblock %}
